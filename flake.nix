@@ -123,7 +123,6 @@
               pkg-config
               postgresql_18
               rust-bin.nightly.latest.rustfmt
-              sccache
               shellcheck
               sleek
               sqlite
@@ -252,7 +251,8 @@
               # see https://github.com/rust-lang/cargo/issues/12516
               unset CARGO_TARGET_DIR
 
-              # Configure sccache.
+              # Configure sccache. Prefer a host-installed sccache.
+              export PATH="$PATH:${pkgs.sccache}/bin"
               export RUSTC_WRAPPER=sccache
               export SCCACHE_DIR="$HOME/.cache/sccache"
             '';
