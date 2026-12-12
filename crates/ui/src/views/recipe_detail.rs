@@ -1,11 +1,12 @@
 use {
     crate::{CurrentUserCtx, RecipeView, Route, WakeLockToggle, icons::EditIcon},
     api::{APP_NAME, get_recipe, page_title},
+    db::Slug,
     dioxus::prelude::*,
 };
 
 #[component]
-pub fn RecipeDetail(recipe_key: String) -> Element {
+pub fn RecipeDetail(recipe_key: Slug) -> Element {
     let recipe = {
         let key = recipe_key.clone();
         use_server_future(move || get_recipe(key.clone()))?

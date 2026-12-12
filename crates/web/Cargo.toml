@@ -6,10 +6,15 @@ edition = "2024"
 [package.metadata.cargo-machete]
 ignored = ["api"]  # Used to set web/server feature.
 
+[features]
+default = []
+server = ["dep:server", "api/server", "dioxus/server"]
+web = ["dep:console_error_panic_hook", "api/web", "dioxus/web"]
+
 [dependencies]
 api.workspace = true
 async-trait.workspace = true
-console_error_panic_hook = "0.1"
+console_error_panic_hook = { version = "0.1", optional = true }
 db.workspace = true
 dioxus = { workspace = true, features = ["fullstack", "router"] }
 jiff.workspace = true
@@ -28,8 +33,3 @@ features = [
   "PublicKeyCredential",
   "PublicKeyCredentialCreationOptions",
 ]
-
-[features]
-default = []
-server = ["api/server", "dep:server", "dioxus/server"]
-web = ["api/web", "dioxus/web"]

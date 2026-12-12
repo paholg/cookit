@@ -3,6 +3,11 @@ name = "api"
 version = "0.1.0"
 edition = "2024"
 
+[features]
+default = ["server", "web"]
+server = ["dep:server", "db/server", "dioxus/server"]
+web = []
+
 [dependencies]
 db = { workspace = true }
 dioxus = { workspace = true, features = ["fullstack"] }
@@ -18,8 +23,3 @@ serde_json.workspace = true
 tokio.workspace = true
 tower = { version = "0.5", features = ["util"] }
 uuid.workspace = true
-
-[features]
-default = ["server", "web"]
-server = ["db/server", "dep:server", "dioxus/server"]
-web = []

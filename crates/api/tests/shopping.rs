@@ -39,12 +39,7 @@ async fn shopping_list_from_meal_aggregates_and_edits() {
                 ingredients: vec![ing(&flour, "2", "cup"), ing(&sugar, "1", "cup")],
             }],
         };
-        let recipe_slug = upsert_recipe(recipe)
-            .await
-            .expect("recipe")
-            .recipe
-            .slug
-            .to_string();
+        let recipe_slug = upsert_recipe(recipe).await.expect("recipe").recipe.slug;
 
         // A meal that uses it twice over (multiplier 2).
         let meal = MealBuilder {
@@ -52,11 +47,11 @@ async fn shopping_list_from_meal_aggregates_and_edits() {
             name: unique("Shopping Meal"),
             recipes: vec![MealRecipeBuilder {
                 id: DraftId::New(0),
-                recipe_slug: recipe_slug.clone(),
+                recipe_slug: recipe_slug.to_string(),
                 multiplier: "2".to_string(),
             }],
         };
-        let meal_slug = upsert_meal(meal).await.expect("meal").meal.slug.to_string();
+        let meal_slug = upsert_meal(meal).await.expect("meal").meal.slug;
 
         // Generate a shopping list from the meal.
         let list_id = create_shopping_list_from_meal(meal_slug.clone())

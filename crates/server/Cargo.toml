@@ -10,11 +10,10 @@ axum = "0.8"
 axum_session.workspace = true
 axum_session_auth.workspace = true
 base64 = "0.23.1"
-base64urlsafedata = "0.5.5"
 db = { workspace = true, features = ["server"] }
 diesel.workspace = true
 diesel-async.workspace = true
-diesel_migrations = "2.3"
+diesel_migrations = "2.4"
 dioxus = { workspace = true, features = ["fullstack", "server"] }
 dioxus-cli-config = "0.7"
 figment = { version = "0.10.19", features = ["env"] }
@@ -32,4 +31,4 @@ tracing = "0.1"
 tracing-opentelemetry = "0.34"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 url.workspace = true
-webauthn-rs = { version = "0.5.5", features = ["danger-allow-state-serialisation"] }
+webauthn-rs = { version = "0.6.3", features = ["danger-allow-state-serialisation"] }

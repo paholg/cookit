@@ -13,6 +13,7 @@ use {
         },
     },
     api::{APP_NAME, Current, id::ShoppingListId, logout, page_title, routes::me},
+    db::Slug,
     dioxus::prelude::*,
     dioxus_primitives::dropdown_menu::{
         DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
@@ -39,17 +40,17 @@ pub enum Route {
     #[route("/recipes/new")]
     RecipeNew {},
     #[route("/recipes/:recipe_key")]
-    RecipeDetail { recipe_key: String },
+    RecipeDetail { recipe_key: Slug },
     #[route("/recipes/:recipe_key/edit")]
-    RecipeEdit { recipe_key: String },
+    RecipeEdit { recipe_key: Slug },
     #[route("/meals")]
     MealList {},
     #[route("/meals/new")]
     MealNew {},
     #[route("/meals/:meal_key?:tab")]
-    MealDetail { meal_key: String, tab: Option<String> },
+    MealDetail { meal_key: Slug, tab: Option<String> },
     #[route("/meals/:meal_key/edit")]
-    MealEdit { meal_key: String },
+    MealEdit { meal_key: Slug },
     #[route("/ingredients")]
     IngredientList {},
     #[route("/shopping-lists")]

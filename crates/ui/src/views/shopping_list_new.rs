@@ -1,6 +1,7 @@
 use {
     crate::{ClientOnly, Route},
     api::{create_shopping_list, create_shopping_list_from_meal, list_meals, page_title},
+    db::Slug,
     dioxus::prelude::*,
 };
 
@@ -10,7 +11,7 @@ pub fn ShoppingListNew() -> Element {
 
     let meals = use_server_future(list_meals)?;
     let mut name = use_signal(String::new);
-    let mut from_meal_key: Signal<Option<String>> = use_signal(|| None);
+    let mut from_meal_key: Signal<Option<Slug>> = use_signal(|| None);
     let mut submitting = use_signal(|| false);
     let mut error: Signal<Option<String>> = use_signal(|| None);
 
@@ -57,10 +58,9 @@ pub fn ShoppingListNew() -> Element {
                     Some(Ok(list)) if !list.is_empty() => rsx! {
                         ClientOnly {
                             select {
-                                value: from_meal_key().unwrap_or_default(),
+                                value: from_meal_key().map(|s| s.to_string()).unwrap_or_default(),
                                 onchange: move |e| {
-                                    let v = e.value();
-                                    from_meal_key.set(if v.is_empty() { None } else { Some(v) });
+                                    from_meal_key.set(e.value().parse().ok());
                                 },
                                 option { value: "", "— Empty list —" }
                                 for m in list {

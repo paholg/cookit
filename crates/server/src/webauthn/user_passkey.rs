@@ -1,7 +1,6 @@
 use {
     crate::webauthn::json_wrapper::JsonWrapper,
     base64::{Engine, prelude::BASE64_URL_SAFE_NO_PAD},
-    base64urlsafedata::HumanBinaryData,
     db::{
         Name, Timestamp,
         id::{UserId, UserPasskeyId},
@@ -41,7 +40,7 @@ pub async fn delete_passkey(
     UserPasskey::delete(conn, id, user_id).await
 }
 
-fn cred_id_to_string(cred_id: &HumanBinaryData) -> String {
+fn cred_id_to_string(cred_id: &[u8]) -> String {
     BASE64_URL_SAFE_NO_PAD.encode(cred_id)
 }
 
@@ -101,7 +100,7 @@ impl UserPasskey {
 
     pub async fn find_by_cred_id(
         mut conn: &AsyncPgConnection,
-        credential_id: &HumanBinaryData,
+        credential_id: &[u8],
     ) -> crate::Result<Self> {
         let cred_id = cred_id_to_string(credential_id);
         user_passkeys::table

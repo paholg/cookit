@@ -13,6 +13,7 @@ use {
         unit::{Mass, Volume},
         upsert_recipe,
     },
+    db::Slug,
     dioxus::prelude::*,
     std::collections::HashMap,
     strum::IntoEnumIterator,
@@ -80,7 +81,7 @@ fn autogrow_textarea(key: String) {
 #[derive(Clone, PartialEq)]
 pub enum RecipeFormMode {
     Create,
-    Edit { recipe_key: String },
+    Edit { recipe_key: Slug },
 }
 
 #[component]
@@ -133,7 +134,7 @@ pub fn RecipeForm(initial: RecipeBuilder, mode: RecipeFormMode) -> Element {
             match upsert_recipe(payload).await {
                 Ok(detail) => {
                     nav.push(Route::RecipeDetail {
-                        recipe_key: detail.recipe.slug.to_string(),
+                        recipe_key: detail.recipe.slug.clone(),
                     });
                 }
                 Err(e) => {

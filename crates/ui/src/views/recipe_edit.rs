@@ -1,11 +1,12 @@
 use {
     crate::views::recipe_form::{RecipeForm, RecipeFormMode},
     api::{APP_NAME, RecipeBuilder, get_recipe, page_title},
+    db::Slug,
     dioxus::prelude::*,
 };
 
 #[component]
-pub fn RecipeEdit(recipe_key: String) -> Element {
+pub fn RecipeEdit(recipe_key: Slug) -> Element {
     let recipe = {
         let recipe_key = recipe_key.clone();
         use_server_future(move || get_recipe(recipe_key.clone()))?

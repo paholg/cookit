@@ -4,12 +4,13 @@ use {
         MealBuilder, MealRecipeBuilder, RecipeBuilder, RecipeStepBuilder, delete_meal,
         delete_recipe, get_meal, id::DraftId, list_meals, upsert_meal, upsert_recipe,
     },
+    db::Slug,
 };
 
 mod test_support;
 
 /// Create a bare recipe and return its slug.
-async fn make_recipe() -> String {
+async fn make_recipe() -> Slug {
     let builder = RecipeBuilder {
         id: DraftId::New(0),
         name: unique("Meal Test Recipe"),
@@ -26,7 +27,6 @@ async fn make_recipe() -> String {
         .expect("create recipe")
         .recipe
         .slug
-        .to_string()
 }
 
 #[tokio::test]
@@ -41,7 +41,7 @@ async fn meal_upsert_get_edit_delete() {
             name: name.clone(),
             recipes: vec![MealRecipeBuilder {
                 id: DraftId::New(0),
-                recipe_slug: recipe_slug.clone(),
+                recipe_slug: recipe_slug.to_string(),
                 multiplier: "2".to_string(),
             }],
         };
@@ -51,7 +51,7 @@ async fn meal_upsert_get_edit_delete() {
         assert_eq!(detail.meal.name.as_str(), name);
         assert_eq!(detail.recipes.len(), 1);
         assert_eq!(detail.recipes[0].meal_recipe.multiplier, 2.0);
-        assert_eq!(detail.recipes[0].recipe.recipe.slug.as_str(), recipe_slug);
+        assert_eq!(detail.recipes[0].recipe.recipe.slug, recipe_slug);
 
         let slug = detail.meal.slug.clone();
 
@@ -59,7 +59,7 @@ async fn meal_upsert_get_edit_delete() {
         let listed = list_meals().await.expect("list meals");
         assert!(listed.iter().any(|m| m.slug == slug));
 
-        let fetched = get_meal(slug.to_string()).await.expect("get meal");
+        let fetched = get_meal(slug.clone()).await.expect("get meal");
         assert_eq!(fetched.meal.name.as_str(), name);
 
         // Edit: rename and change the multiplier.
@@ -74,7 +74,7 @@ async fn meal_upsert_get_edit_delete() {
         assert_eq!(updated.recipes[0].meal_recipe.multiplier, 0.5);
 
         // Delete.
-        delete_meal(slug.to_string()).await.expect("delete meal");
+        delete_meal(slug.clone()).await.expect("delete meal");
         let after = list_meals().await.expect("list after delete");
         assert!(!after.iter().any(|m| m.slug == slug));
 
@@ -95,7 +95,7 @@ async fn blank_recipe_rows_are_dropped() {
             recipes: vec![
                 MealRecipeBuilder {
                     id: DraftId::New(0),
-                    recipe_slug: recipe_slug.clone(),
+                    recipe_slug: recipe_slug.to_string(),
                     multiplier: String::new(), // empty -> defaults to 1
                 },
                 MealRecipeBuilder {
@@ -113,7 +113,7 @@ async fn blank_recipe_rows_are_dropped() {
             "empty multiplier defaults to 1"
         );
 
-        delete_meal(detail.meal.slug.to_string())
+        delete_meal(detail.meal.slug.clone())
             .await
             .expect("cleanup meal");
         delete_recipe(recipe_slug).await.expect("cleanup recipe");

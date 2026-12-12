@@ -15,7 +15,7 @@ const DEFAULT_FORMAT: &str = "%b %-d, %Y, %-I:%M %p %Z";
 /// Render a [`Timestamp`] in the user's time zone.
 #[component]
 pub fn FormatTimestamp(timestamp: Timestamp, format: Option<String>) -> Element {
-    let zoned = timestamp.to_zoned(TIMEZONE());
+    let zoned = timestamp.to_zoned_datetime(TIMEZONE());
     let pattern = format.as_deref().unwrap_or(DEFAULT_FORMAT);
     let text = zoned.strftime(pattern).to_string();
 

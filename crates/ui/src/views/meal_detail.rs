@@ -5,11 +5,12 @@ use {
         icons::{EditIcon, ListIcon},
     },
     api::{APP_NAME, create_shopping_list_from_meal, get_meal, page_title},
+    db::Slug,
     dioxus::prelude::*,
 };
 
 #[component]
-pub fn MealDetail(meal_key: String, tab: Option<String>) -> Element {
+pub fn MealDetail(meal_key: Slug, tab: Option<String>) -> Element {
     let meal = {
         let meal_key = meal_key.clone();
         use_server_future(move || get_meal(meal_key.clone()))?
@@ -128,7 +129,7 @@ pub fn MealDetail(meal_key: String, tab: Option<String>) -> Element {
                             RecipeView {
                                 detail: mr.recipe.clone(),
                                 multiplier: mr.meal_recipe.multiplier,
-                                meal_key: meal_key.clone(),
+                                meal_key: meal_key.to_string(),
                             }
                         }
                     }

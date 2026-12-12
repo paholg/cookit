@@ -59,7 +59,7 @@ async fn recipe_upsert_get_edit_delete() {
         let listed = list_recipes().await.expect("list recipes");
         assert!(listed.iter().any(|r| r.slug == slug));
 
-        let fetched = get_recipe(slug.to_string()).await.expect("get recipe");
+        let fetched = get_recipe(slug.clone()).await.expect("get recipe");
         assert_eq!(fetched.recipe.name.as_str(), name);
 
         // Edit: rename, add a second step, drop the ingredient from the first.
@@ -82,9 +82,7 @@ async fn recipe_upsert_get_edit_delete() {
         assert_eq!(updated.steps[1].step.text, "Bake");
 
         // Delete.
-        delete_recipe(slug.to_string())
-            .await
-            .expect("delete recipe");
+        delete_recipe(slug.clone()).await.expect("delete recipe");
         let after = list_recipes().await.expect("list after delete");
         assert!(!after.iter().any(|r| r.slug == slug));
     })
@@ -138,9 +136,7 @@ async fn ingredient_update_round_trips() {
         assert_eq!(updated.grocery_section, Some(GrocerySection::Bakery));
 
         // Cleanup the recipe (ingredient row stays, harmless).
-        delete_recipe(slug.to_string())
-            .await
-            .expect("delete recipe");
+        delete_recipe(slug.clone()).await.expect("delete recipe");
     })
     .await;
 }

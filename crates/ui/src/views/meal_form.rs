@@ -5,6 +5,7 @@ use {
         id::{DraftId, MealRecipeDraftId},
         list_recipes, upsert_meal,
     },
+    db::Slug,
     dioxus::prelude::*,
     std::collections::HashSet,
 };
@@ -40,7 +41,7 @@ fn all_recipes_used(draft: &MealBuilder, available: &[Recipe]) -> bool {
 #[derive(Clone, PartialEq)]
 pub enum MealFormMode {
     Create,
-    Edit { meal_key: String },
+    Edit { meal_key: Slug },
 }
 
 #[component]
@@ -82,7 +83,7 @@ pub fn MealForm(initial: MealBuilder, mode: MealFormMode) -> Element {
             match upsert_meal(payload).await {
                 Ok(detail) => {
                     nav.push(Route::MealDetail {
-                        meal_key: detail.meal.slug.to_string(),
+                        meal_key: detail.meal.slug.clone(),
                         tab: None,
                     });
                 }

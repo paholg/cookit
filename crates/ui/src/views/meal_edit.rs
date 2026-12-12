@@ -1,11 +1,12 @@
 use {
     crate::views::meal_form::{MealForm, MealFormMode},
     api::{APP_NAME, MealBuilder, get_meal, page_title},
+    db::Slug,
     dioxus::prelude::*,
 };
 
 #[component]
-pub fn MealEdit(meal_key: String) -> Element {
+pub fn MealEdit(meal_key: Slug) -> Element {
     let meal = {
         let meal_key = meal_key.clone();
         use_server_future(move || get_meal(meal_key.clone()))?

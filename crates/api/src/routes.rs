@@ -64,7 +64,7 @@ pub async fn list_recipes() -> Result<Vec<Recipe>, ServerFnError> {
 }
 
 #[get("/api/recipes/:slug", mut ctx: RequestContext)]
-pub async fn get_recipe(slug: String) -> Result<RecipeDetail, ServerFnError> {
+pub async fn get_recipe(slug: Slug) -> Result<RecipeDetail, ServerFnError> {
     ctx.require_book()?;
     let recipe = recipe::get(&mut ctx, &slug).await?;
     Ok(recipe)
@@ -125,7 +125,7 @@ pub async fn upsert_recipe(input: RecipeBuilder) -> Result<RecipeDetail, ServerF
 }
 
 #[post("/api/recipes/:slug/delete", mut ctx: RequestContext)]
-pub async fn delete_recipe(slug: String) -> Result<(), ServerFnError> {
+pub async fn delete_recipe(slug: Slug) -> Result<(), ServerFnError> {
     ctx.require_admin()?;
     recipe::delete(&mut ctx, &slug).await?;
     Ok(())
@@ -139,7 +139,7 @@ pub async fn list_meals() -> Result<Vec<Meal>, ServerFnError> {
 }
 
 #[get("/api/meals/:slug", mut ctx: RequestContext)]
-pub async fn get_meal(slug: String) -> Result<MealDetail, ServerFnError> {
+pub async fn get_meal(slug: Slug) -> Result<MealDetail, ServerFnError> {
     ctx.require_book()?;
     let meal = meal::get(&mut ctx, &slug).await?;
     Ok(meal)
@@ -155,7 +155,7 @@ pub async fn upsert_meal(input: MealBuilder) -> Result<MealDetail, ServerFnError
 }
 
 #[post("/api/meals/:slug/delete", mut ctx: RequestContext)]
-pub async fn delete_meal(slug: String) -> Result<(), ServerFnError> {
+pub async fn delete_meal(slug: Slug) -> Result<(), ServerFnError> {
     ctx.require_book()?;
     meal::delete(&mut ctx, &slug).await?;
     Ok(())
@@ -186,7 +186,7 @@ pub async fn create_shopping_list(name: String) -> Result<ShoppingListId, Server
 /// Create a shopping list from a meal by aggregating its ingredients.
 #[post("/api/shopping-lists/from-meal", mut ctx: RequestContext)]
 pub async fn create_shopping_list_from_meal(
-    meal_slug: String,
+    meal_slug: Slug,
 ) -> Result<ShoppingListId, ServerFnError> {
     ctx.require_book()?;
     let id = shopping_list::create_from_meal(&mut ctx, &meal_slug).await?;
